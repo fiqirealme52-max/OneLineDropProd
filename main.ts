@@ -11,5 +11,7 @@ if (LINE.length < 1 || LINE.length > 280 || !LINE.trim()) {
 }
 
 const OUT = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+// Deterministic by design: no clock, no randomness, no environment input —
+// the same bytes are written on every run, so two runs are byte-identical.
 mkdirSync(OUT, { recursive: true });
 writeFileSync(OUT + "/entry.txt", LINE, "utf8");
